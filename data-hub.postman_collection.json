@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "The Data Hub API",
+    "description": "CRUD lifecycle test suite for the Blog resource + mock auth login.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" }
+    },
+    {
+      "name": "2. Get All Blogs (seeded)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/blogs" }
+    },
+    {
+      "name": "3. Create Blog",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Learning Express\",\n  \"author\": \"Aashika\",\n  \"content\": \"Middleware is powerful.\"\n}"
+        },
+        "url": "{{baseUrl}}/api/blogs"
+      }
+    },
+    {
+      "name": "4. Get Single Blog (id 2)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/blogs/2" }
+    },
+    {
+      "name": "5. Update Blog (id 2)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Learning Express (Updated)\"\n}"
+        },
+        "url": "{{baseUrl}}/api/blogs/2"
+      }
+    },
+    {
+      "name": "6. Delete Blog (id 1)",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/blogs/1" }
+    },
+    {
+      "name": "7. Get Blog 999 (expect 404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/blogs/999" }
+    },
+    {
+      "name": "8. Mock Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"aashika\",\n  \"password\": \"test123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    }
+  ]
+}
